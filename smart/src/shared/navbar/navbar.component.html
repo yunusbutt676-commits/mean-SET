@@ -1,0 +1,33 @@
+<nav class="bg-white shadow-lg">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+    <!-- Logo -->
+    <a routerLink="/" class="text-xl font-bold text-blue-600">Smart Expense Tracker</a>
+
+    <!-- Navigation Links -->
+    <div class="flex gap-4 items-center">
+      <ng-container *ngIf="isLoggedIn; else guestLinks">
+        <!-- Admin Menu -->
+        <a *ngIf="role === 'admin'" 
+           routerLink="/dashboard" 
+           class="hover:text-blue-600">Dashboard</a>
+
+        <!-- User Menu -->
+        <a *ngIf="role === 'user'" 
+           routerLink="/expenses" 
+           class="hover:text-blue-600">Expenses</a>
+
+        <!-- Logout Button -->
+        <button (click)="logout()" 
+                class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">
+          Logout
+        </button>
+      </ng-container>
+
+      <!-- Guest Menu -->
+      <ng-template #guestLinks>
+        <a routerLink="/login" class="hover:text-blue-600">Login</a>
+        <a routerLink="/register" class="hover:text-blue-600">Register</a>
+      </ng-template>
+    </div>
+  </div>
+</nav>

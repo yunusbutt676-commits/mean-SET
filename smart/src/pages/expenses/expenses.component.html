@@ -1,0 +1,10 @@
+<h1 class="text-2xl font-bold mb-4">My Expenses</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+  <div *ngFor="let exp of expenses" class="bg-white p-4 rounded shadow">
+    <h2 class="font-bold">{{ exp.title }}</h2>
+    <p>Amount: {{ exp.amount }}</p>
+    <p>Category: {{ exp.category }}</p>
+    <p>Date: {{ exp.date | date:'short' }}</p>
+  </div>
+</div>

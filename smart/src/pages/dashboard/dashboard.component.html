@@ -1,0 +1,39 @@
+<h1 class="text-2xl font-bold mb-4">Admin Dashboard</h1>
+
+<!-- Form -->
+<div class="mb-6 bg-gray-100 p-4 rounded shadow flex flex-wrap gap-2 items-center">
+  <input type="text" [(ngModel)]="title" placeholder="Title" class="border p-2 rounded flex-1 min-w-[150px]">
+  <input type="number" [(ngModel)]="amount" placeholder="Amount" class="border p-2 rounded flex-1 min-w-[100px]">
+  <input type="text" [(ngModel)]="category" placeholder="Category" class="border p-2 rounded flex-1 min-w-[150px]">
+
+  <button *ngIf="!editingId" (click)="addExpense()" class="bg-green-600 text-white px-4 py-2 rounded">
+    Add Expense
+  </button>
+
+  <button *ngIf="editingId" (click)="updateExpense()" class="bg-blue-600 text-white px-4 py-2 rounded">
+    Update Expense
+  </button>
+</div>
+
+<!-- Expenses Table -->
+<table class="min-w-full bg-white shadow rounded overflow-hidden">
+  <thead>
+    <tr class="bg-gray-200">
+      <th class="py-2 px-4 border">Title</th>
+      <th class="py-2 px-4 border">Amount</th>
+      <th class="py-2 px-4 border">Category</th>
+      <th class="py-2 px-4 border">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let exp of expenses" class="hover:bg-gray-50">
+      <td class="py-2 px-4 border">{{ exp.title }}</td>
+      <td class="py-2 px-4 border">{{ exp.amount }}</td>
+      <td class="py-2 px-4 border">{{ exp.category }}</td>
+      <td class="py-2 px-4 border space-x-2">
+        <button (click)="editExpense(exp)" class="bg-yellow-500 text-white px-2 py-1 rounded">Edit</button>
+        <button (click)="deleteExpense(exp._id)" class="bg-red-500 text-white px-2 py-1 rounded">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
